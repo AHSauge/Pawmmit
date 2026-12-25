@@ -83,9 +83,11 @@ modules:
     config-opts: ["--buildtype=release", "-Dflatpak=true", "-Dbundled=true", "-Denable_update_over_gui=false", "-Dtests=false"]
     builddir: true
     sources:
+      # Builds the committed HEAD of the checkout holding this manifest, so the
+      # source always matches the pre-seeded archives below.
       - type: git
-        url: https://github.com/Pawmmit/Pawmmit.git
-        branch: main
+        path: .
+        branch: HEAD
       # Pre-seeds subprojects/packagecache/ since this sandbox has no network
       # mid-build; keep hashes in sync with subprojects/*.wrap.
       - type: file
